@@ -1,6 +1,9 @@
+import { ThemedView } from '@/components/themed-view';
+import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { Link, useRouter } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
 
 export default function WelcomeScreen() {
   const router = useRouter();
@@ -8,42 +11,20 @@ export default function WelcomeScreen() {
   console.log('WelcomeScreen');
 
   return (
-    <>
-      <SafeAreaView className="flex-1 bg-black/5">
-        <Text style={{ fontSize: 24, fontWeight: 'bold', color: 'white' }}>WelcomeScreen</Text>
-
-        <View className="absolute -top-24 -right-10 h-64 w-64 rounded-full bg-blue-200/40" />
-        <View className="absolute top-40 -left-20 h-56 w-56 rounded-full bg-amber-100/70" />
-        <View className="absolute -bottom-20 right-0 h-64 w-64 rounded-full bg-emerald-100/70" />
+    <ThemedView style={styles.container}>
+      <SafeAreaView className="flex-`1">
 
         <View className="flex-1 px-6 pb-10 pt-12">
           <View className="flex-1 justify-center">
-            <View className="self-start rounded-3xl bg-white px-5 py-3 shadow-lg shadow-slate-200">
-              <Text className="text-xs font-semibold uppercase tracking-[0.2em] text-white">
-                NativeWin
-              </Text>
-            </View>
-
-            <Text className="mt-6 text-4xl font-semibold text-slate-900">
-              Build once, run everywhere
-            </Text>
-            <Text className="mt-4 text-base leading-6 text-slate-500">
-              A clean workspace for your product, team, and customers. Ship faster with a
-              focused start.
-            </Text>
-
-            <View className="mt-10 gap-4 rounded-3xl bg-white/80 p-5 shadow-xl shadow-slate-200">
-              <Text className="text-sm font-semibold text-slate-800">What you can do</Text>
-              <Text className="text-sm text-slate-500">Manage clients and projects in one place.</Text>
-              <Text className="text-sm text-slate-500">Collaborate securely with real-time updates.</Text>
-              <Text className="text-sm text-slate-500">Track progress across devices effortlessly.</Text>
-            </View>
+        
+        <Text style={{ fontSize: 30, fontWeight: 'bold', color: 'white' }}>Welcome Brother</Text>
+        
           </View>
 
           <View className="gap-4">
             <Pressable
               className="items-center rounded-full bg-blue-600 py-4 shadow-lg shadow-blue-500/40"
-              onPress={() => router.push('/(auth)/login')}
+              onPress={() => router.push('/(auth)/signup')}
             >
               <Text className="text-base font-semibold text-white">Get Started</Text>
             </Pressable>
@@ -57,6 +38,42 @@ export default function WelcomeScreen() {
           </View>
         </View>
       </SafeAreaView>
-    </>
+    </ThemedView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    flexDirection: 'row',
+  },
+  safeArea: {
+    flex: 1,
+    paddingHorizontal: Spacing.four,
+    alignItems: 'center',
+    gap: Spacing.three,
+    paddingBottom: BottomTabInset + Spacing.three,
+    maxWidth: MaxContentWidth,
+  },
+  heroSection: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    flex: 1,
+    paddingHorizontal: Spacing.four,
+    gap: Spacing.four,
+  },
+  title: {
+    textAlign: 'center',
+  },
+  code: {
+    textTransform: 'uppercase',
+  },
+  stepContainer: {
+    gap: Spacing.three,
+    alignSelf: 'stretch',
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.four,
+    borderRadius: Spacing.four,
+  },
+});

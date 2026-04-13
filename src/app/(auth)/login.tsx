@@ -9,9 +9,9 @@ export default function LoginScreen() {
   const { signIn } = useAuth();
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
-      <View className="absolute -top-20 right-0 h-56 w-56 rounded-full bg-indigo-200/40" />
-      <View className="absolute -bottom-24 -left-12 h-64 w-64 rounded-full bg-emerald-100/60" />
+    <SafeAreaView className="flex-1 bg-slate-50 dark:bg-black">
+      <View className="absolute -top-20 right-0 h-56 w-56 rounded-full bg-indigo-200/40 dark:bg-indigo-900/30" />
+      <View className="absolute -bottom-24 -left-12 h-64 w-64 rounded-full bg-emerald-100/60 dark:bg-emerald-900/20" />
 
       <ScrollView
         contentContainerClassName="flex-grow px-6 pb-12 pt-10"
@@ -22,19 +22,23 @@ export default function LoginScreen() {
             <View className="h-9 w-11 rounded-2xl bg-white" />
           </View>
 
-          <Text className="mt-6 text-3xl font-semibold text-slate-900">Welcome back</Text>
-          <Text className="mt-2 text-base text-slate-500">Enter your details to continue</Text>
+          <Text className="mt-6 text-3xl font-semibold text-slate-900 dark:text-white">
+            Welcome back
+          </Text>
+          <Text className="mt-2 text-base text-slate-500 dark:text-slate-400">
+            Enter your details to continue
+          </Text>
         </View>
 
         <View className="mt-10 gap-6">
           <View>
-            <Text className="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-500">
+            <Text className="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
               Email
             </Text>
             <TextInput
               placeholder="name@example.com"
-              placeholderTextColor="#94a3b8"
-              className="rounded-full bg-slate-200/60 px-5 py-4 text-base text-slate-800"
+              placeholderTextColor="#64748b"
+              className="rounded-full bg-slate-200/60 px-5 py-4 text-base text-slate-800 dark:bg-white/10 dark:text-white"
               keyboardType="email-address"
               autoCapitalize="none"
             />
@@ -42,7 +46,7 @@ export default function LoginScreen() {
 
           <View>
             <View className="mb-3 flex-row items-center justify-between">
-              <Text className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+              <Text className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
                 Password
               </Text>
               <Pressable>
@@ -51,8 +55,8 @@ export default function LoginScreen() {
             </View>
             <TextInput
               placeholder="Your password"
-              placeholderTextColor="#94a3b8"
-              className="rounded-full bg-slate-200/60 px-5 py-4 text-base text-slate-800"
+              placeholderTextColor="#64748b"
+              className="rounded-full bg-slate-200/60 px-5 py-4 text-base text-slate-800 dark:bg-white/10 dark:text-white"
               secureTextEntry
             />
           </View>
@@ -68,26 +72,9 @@ export default function LoginScreen() {
           <Text className="text-base font-semibold text-white">Sign In &gt;</Text>
         </Pressable>
 
-        <View className="mt-10 flex-row items-center gap-4">
-          <View className="h-px flex-1 bg-slate-200" />
-          <Text className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
-            Or continue with
-          </Text>
-          <View className="h-px flex-1 bg-slate-200" />
-        </View>
-
-        <View className="mt-6 flex-row gap-4">
-          <Pressable className="flex-1 items-center rounded-3xl bg-slate-100 py-4">
-            <Text className="text-sm font-semibold text-slate-700">Google</Text>
-          </Pressable>
-          <Pressable className="flex-1 items-center rounded-3xl bg-slate-100 py-4">
-            <Text className="text-sm font-semibold text-slate-700">Apple</Text>
-          </Pressable>
-        </View>
-
         <View className="mt-12 flex-row justify-center">
-          <Text className="text-sm text-slate-500">New to Fluid?</Text>
-          <Link href="/(auth)/welcome" asChild>
+          <Text className="text-sm text-slate-500 dark:text-slate-400">New to Fluid?</Text>
+          <Link href="/(auth)/signup" asChild>
             <Pressable>
               <Text className="ml-1 text-sm font-semibold text-blue-600">Create account</Text>
             </Pressable>
